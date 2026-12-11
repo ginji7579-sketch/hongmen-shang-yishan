@@ -4,8 +4,23 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="dark"/>
-<link rel="icon" href="data:,"/>
-<title>洪門尚義山官方網站</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
+<title>洪門文化｜洪門尚義山官方網站</title>
+<!--SEO-->
+<meta name="description" content="洪門文化：洪門尚義山傳承忠孝仁義精神與洪門歷史文化。"/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<link rel="canonical" href="https://ginji7579-sketch.github.io/hongmen-shang-yishan/culture/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="洪門尚義山官方網站"/>
+<meta property="og:title" content="洪門文化｜洪門尚義山官方網站"/>
+<meta property="og:description" content="洪門文化：洪門尚義山傳承忠孝仁義精神與洪門歷史文化。"/>
+<meta property="og:url" content="https://ginji7579-sketch.github.io/hongmen-shang-yishan/culture/"/>
+<meta property="og:locale" content="zh_TW"/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" content="洪門文化｜洪門尚義山官方網站"/>
+<meta name="twitter:description" content="洪門文化：洪門尚義山傳承忠孝仁義精神與洪門歷史文化。"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://ginji7579-sketch.github.io/hongmen-shang-yishan/#org", "name": "洪門尚義山", "alternateName": ["中國洪門尚義山總會", "洪門尚義山總會"], "url": "https://ginji7579-sketch.github.io/hongmen-shang-yishan/", "slogan": "忠、孝、仁、義", "description": "中國洪門尚義山總會籌組中，推動社會公益、關懷弱勢與慈善救助。", "telephone": "+886-2-2796-5589", "address": {"@type": "PostalAddress", "streetAddress": "南京東路五段136巷34弄2號", "addressLocality": "內湖區", "addressRegion": "臺北市", "postalCode": "114", "addressCountry": "TW"}}, {"@type": "WebSite", "@id": "https://ginji7579-sketch.github.io/hongmen-shang-yishan/#website", "name": "洪門尚義山官方網站", "alternateName": "洪門尚義山", "url": "https://ginji7579-sketch.github.io/hongmen-shang-yishan/", "inLanguage": "zh-Hant", "publisher": {"@id": "https://ginji7579-sketch.github.io/hongmen-shang-yishan/#org"}}]}</script>
+<!--/SEO-->
 <style>
 :root{--navy:#0b1026;--navy2:#070b1c;--orange:#c6a15b;--gold:#d4af6a;--gold2:#e5c98c;--ivory:#f7f3ec;--ink:#1a1e2e}
 *{box-sizing:border-box}html,body{margin:0;padding:0}body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:radial-gradient(1200px 700px at 75% -10%,rgba(198,161,91,.16),transparent 60%),linear-gradient(180deg,var(--navy),var(--navy2));color:#f5efe3;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -226,7 +241,7 @@ pages.forEach(p=>{
  nav.appendChild(a);
  if(p.id===CURRENT){
    const sec=document.createElement('section'); sec.className='page active'; sec.id='page-'+p.id; sec.innerHTML=p.html; app.appendChild(sec);
-   document.title = p.id==='home' ? '洪門尚義山官方網站' : p.label+'｜洪門尚義山官方網站';
+   /* title set statically per page for SEO */
  }
 });
 document.getElementById('burger').onclick=()=>nav.classList.toggle('open');

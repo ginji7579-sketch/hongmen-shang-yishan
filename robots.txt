@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ginji7579-sketch.github.io/hongmen-shang-yishan/sitemap.xml
