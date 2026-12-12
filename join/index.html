@@ -117,6 +117,7 @@ main{padding-top:52px}
 .join-fee{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid rgba(28,36,56,.12)}
 .join-fee:last-child{border-bottom:0}
 .join-form-img{width:100%;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.3);display:block}
+.join-download{display:inline-block;background:#b08d3e;color:#fff;text-decoration:none;padding:12px 28px;border-radius:999px;font-weight:700;letter-spacing:.08em}
 .join-note{text-align:center;opacity:.75;margin-top:14px;font-size:14px}
 .culture-blank{background:transparent;min-height:200vh}
 .culture-page{max-width:900px;margin:0 auto;padding:48px 20px 80px;text-align:center}
@@ -217,6 +218,7 @@ function joinHTML(){
  +'<div class="join-card"><h2>會費</h2><div class="join-fee"><span>一般會員</span><strong>3,600 元</strong></div><div class="join-fee"><span>心腹</span><strong>10,800 元</strong></div></div>'
  +'<div class="join-card"><h2>說明</h2><ul><li>堂主或副堂主：先入青幫，後入洪門。</li></ul></div>'
  +(img?'<a href="'+img+'" target="_blank" rel="noopener"><img class="join-form-img" src="'+img+'" alt="洪門尚義山會（堂）新貴人入會志願書"/></a><div class="join-note">點圖可放大查看入會志願書</div>':'')
+ +(window.JOIN_FORM_PDF?'<div class="join-card" style="text-align:center;margin-top:24px"><h2>下載區</h2><p style="margin:0 0 18px">洪門尚義山會（堂）新貴人入會志願書（PDF）</p><a class="join-download" href="'+window.JOIN_FORM_PDF+'" download="洪門尚義山入會志願書.pdf">下載入會志願書</a></div>':'')
  +'</div>';
 }
 const orgRows=[
