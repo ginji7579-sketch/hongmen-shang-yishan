@@ -309,7 +309,6 @@ function newsHTML(){
 // ---------- Pages ----------
 const pages=[
  {id:'home',label:'首頁',html:`<div class="home-wrap"><div class="orange-bar"></div><div class="home-center"><div class="home-logo">${logoSVG(1)}</div><div class="home-title">洪門尚義山</div></div></div>`},
- {id:'about',label:'關於本會',html:`<div class="culture-blank"></div>`},
  {id:'org',label:'組織架構',html:orgHTML()},
  {id:'join',label:'入會須知',html:joinHTML()},
  {id:'culture',label:'洪門文化',html:cultureHTML()},
@@ -320,7 +319,7 @@ const nav=document.getElementById('navlinks');
 const app=document.getElementById('app');
 const CURRENT=document.body.dataset.page||'home';
 const BASE=document.body.dataset.base||'./';
-const PATHS={home:'',about:'about/',org:'organization/',join:'join/',culture:'culture/',news:'news/',contact:'contact/'};
+const PATHS={home:'',org:'organization/',join:'join/',culture:'culture/',news:'news/',contact:'contact/'};
 pages.forEach(p=>{
  const a=document.createElement('a'); a.textContent=p.label; a.href=BASE+PATHS[p.id];
  if(p.id===CURRENT)a.classList.add('active');
