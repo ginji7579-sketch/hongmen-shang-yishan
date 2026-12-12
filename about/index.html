@@ -108,6 +108,7 @@ main{padding-top:52px}
 .news-item img{width:100%;height:auto;display:block;background:#fff;border:1px solid rgba(20,16,33,.12)}
 .news-item figcaption{font-size:14px;color:#555;margin-top:8px;text-align:center}
 /* CULTURE */
+.contact-emblem{width:min(300px,70vw);border-radius:50%;display:block;margin:0 auto 18px}
 .contact-form{max-width:640px;margin:44px auto 0;text-align:left;background:rgba(255,255,255,.94);color:#1c2438;border-radius:18px;padding:32px 30px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
 .contact-form label{display:block;font-weight:700;margin:0 0 8px}
 .contact-form input,.contact-form textarea{width:100%;box-sizing:border-box;border:1px solid rgba(28,36,56,.18);border-radius:12px;padding:14px 16px;font-size:16px;margin-bottom:22px;background:#fff;color:#1c2438}
@@ -241,7 +242,7 @@ function joinHTML(){
  +'</div>';
 }
 function contactHTML(){
- return '<div class="contact-page"><div class="contact-page-inner"><div class="cp-left">'+sunSVG('sun')+'<h2>SOCIAL</h2><div class="social-icons"><a href="https://www.facebook.com/share/1A7kz5MCvx/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook 粉絲團">'+fbIcon+'</a></div></div>'
+ return '<div class="contact-page"><div class="contact-page-inner"><div class="cp-left">'+(window.CONTACT_EMBLEM?'<img class="contact-emblem" src="'+window.CONTACT_EMBLEM+'" alt="洪門尚義山會徽"/>':'')+'<h2>SOCIAL</h2><div class="social-icons"><a href="https://www.facebook.com/share/1A7kz5MCvx/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook 粉絲團">'+fbIcon+'</a></div></div>'
  +'<div class="cp-right"><h1>聯繫本會</h1><p>台北市忠孝西路一段45號5樓</p></div></div>'
  +'<form class="contact-form" id="contactForm">'
  +'<label>姓名</label><input name="姓名" placeholder="您的姓名"/>'
