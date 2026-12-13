@@ -125,6 +125,8 @@ main{padding-top:52px}
 .event-article .date{text-align:center;color:var(--gold2);letter-spacing:.2em;margin:0 0 32px}
 .event-article img{width:100%;border-radius:14px;display:block;margin:0 0 18px;cursor:zoom-in}
 .event-back{display:inline-block;margin-top:10px;color:var(--gold2);text-decoration:none}
+.press-card{margin-bottom:18px}
+.press-source{color:var(--gold2);font-size:14px;letter-spacing:.12em}
 .contact-form{max-width:640px;margin:44px auto 0;text-align:left;background:rgba(255,255,255,.94);color:#1c2438;border-radius:18px;padding:32px 30px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
 .contact-form label{display:block;font-weight:700;margin:0 0 8px}
 .contact-form input,.contact-form textarea{width:100%;box-sizing:border-box;border:1px solid rgba(28,36,56,.18);border-radius:12px;padding:14px 16px;font-size:16px;margin-bottom:22px;background:#fff;color:#1c2438}
@@ -322,6 +324,19 @@ function dinnerHTML(){
  return h;
 }
 
+
+function pressHTML(){
+ const items=[
+  {source:'Yahoo奇摩新聞',title:'以忠義為根 公益為橋 洪門尚義山正式開山',url:'https://tw.news.yahoo.com/%E4%BB%A5%E5%BF%A0%E7%BE%A9%E7%82%BA%E6%A0%B9-%E5%85%AC%E7%9B%8A%E7%82%BA%E6%A9%8B-%E6%B4%AA%E9%96%80%E5%B0%9A%E7%BE%A9%E5%B1%B1%E6%AD%A3%E5%BC%8F%E9%96%8B%E5%B1%B1-123102561.html'},
+  {source:'知乎',title:'以忠義為根 公益為橋 洪門尚義山正式開山',url:'https://zhuanlan.zhihu.com/p/1975621724671346549?share_code=FXkzejqQ75hX&utm_psn=2115386024486557630'}
+ ];
+ let h='<div class="events-wrap"><h1 class="events-title">新聞發佈</h1><p class="events-sub">忠・孝・仁・義</p>';
+ items.forEach(it=>{
+   h+='<a class="event-card press-card" href="'+it.url+'" target="_blank" rel="noopener"><div class="event-card-body"><div class="press-source">'+it.source+'</div><div class="event-card-title">'+it.title+'</div></div></a>';
+ });
+ return h+'</div>';
+}
+
 function newsHTML(){
  const imgs=window.NEWS_IMGS||[];
  let h='<div class="news-page"><h1 class="news-title">最新消息</h1>';
@@ -340,13 +355,14 @@ const pages=[
  {id:'news',label:'最新消息',html:newsHTML()},
  {id:'events',label:'活動花絮',html:eventsHTML()},
  {id:'dinner',label:'115.12.12 尚義山聚餐',hidden:true,html:dinnerHTML()},
+ {id:'press',label:'新聞發佈',html:pressHTML()},
  {id:'contact',label:'聯繫本會',html:contactHTML()},
 ];
 const nav=document.getElementById('navlinks');
 const app=document.getElementById('app');
 const CURRENT=document.body.dataset.page||'home';
 const BASE=document.body.dataset.base||'./';
-const PATHS={home:'',org:'organization/',join:'join/',culture:'culture/',news:'news/',events:'events/',dinner:'events/1151212-dinner/',contact:'contact/'};
+const PATHS={home:'',org:'organization/',join:'join/',culture:'culture/',news:'news/',events:'events/',dinner:'events/1151212-dinner/',press:'press/',contact:'contact/'};
 pages.forEach(p=>{
  const a=document.createElement('a'); a.textContent=p.label; a.href=BASE+PATHS[p.id];
  if(p.id===CURRENT||(CURRENT==='dinner'&&p.id==='events'))a.classList.add('active');
