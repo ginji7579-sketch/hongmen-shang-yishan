@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="dark"/>
 <meta name="google-site-verification" content="6rq6qq9fiqgygE6JiORbaYtCTpepvj0NUQ8gBAXtIsE" />
 <link rel="icon" type="image/svg+xml" href="../favicon.svg"/>
+<link rel="preload" as="script" href="../assets/culture-videos.js?v=2"/>
 <title>洪門文化｜洪門尚義山官方網站</title>
 <!--SEO-->
 <meta name="description" content="洪門文化：洪門尚義山傳承忠孝仁義精神與洪門歷史文化。"/>
@@ -234,14 +235,18 @@ const PHOTOS=window.PHOTOS||{};
 function cultureHTML(){
  const vids=(window.CULTURE_VIDEOS||[]);
  let h='<div class="culture-page"><h1>洪門文化</h1><div class="culture-sub">忠、孝、仁、義</div><div id="culture-vids">';
- vids.forEach(v=>{h+='<video class="culture-video" controls playsinline preload="metadata" src="'+v+'"></video>';});
+ if(vids.length){vids.forEach(v=>{h+='<video class="culture-video" controls playsinline preload="metadata" src="'+v+'"></video>';});}
+ else{h+='<div class="culture-video" style="aspect-ratio:9/16;max-height:70vh;display:flex;align-items:center;justify-content:center;color:#e5c98c">影片載入中…</div><div class="culture-video" style="aspect-ratio:9/16;max-height:70vh;display:flex;align-items:center;justify-content:center;color:#e5c98c">影片載入中…</div>';}
  h+='</div></div>';
  if(!vids.length && document.body.dataset.page==='culture'){
-   setTimeout(function(){
-     var sc=document.createElement('script'); sc.src='../assets/culture-videos.js?v=1';
-     sc.onload=function(){ var box=document.getElementById('culture-vids'); if(box){ box.innerHTML=(window.CULTURE_VIDEOS||[]).map(function(v){return '<video class="culture-video" controls playsinline preload="metadata" src="'+v+'"></video>';}).join(''); } };
+   var tries=0;
+   var load=function(){
+     var sc=document.createElement('script'); sc.src='../assets/culture-videos.js?v=2';
+     sc.onload=function(){ var box=document.getElementById('culture-vids'); if(box && (window.CULTURE_VIDEOS||[]).length){ box.innerHTML=window.CULTURE_VIDEOS.map(function(v){return '<video class="culture-video" controls playsinline preload="metadata" src="'+v+'"></video>';}).join(''); } else if(++tries<3){ setTimeout(load,800); } };
+     sc.onerror=function(){ if(++tries<3) setTimeout(load,800); };
      document.head.appendChild(sc);
-   },0);
+   };
+   load();
  }
  return h;
 }
