@@ -715,7 +715,7 @@ ISLANDS.forEach(function(isl){
   b.querySelector(".g").textContent=isl.glyph;
   b.querySelector(".t").textContent=isl.title;
   b.setAttribute("aria-label", isl.title+"："+isl.sub);
-  b.addEventListener("click", function(){ stopTour(); select(isl, true); });
+  b.addEventListener("click", function(){ stopTour(); if(isl.id==="main"){ select(isl,true); } else { window.location.href=isl.url; } });
   labelsEl.appendChild(b);
   isl._label=b;
 });
@@ -754,7 +754,7 @@ function select(isl, focus){
   if(isl.points){
     html+="<ul>"+isl.points.map(function(p){ return "<li>"+p+"</li>"; }).join("")+"</ul>";
   }
-  html+='<div class="actions"><a class="go" href="'+isl.url+'" target="_blank" rel="noopener">前往官方頁面 ↗</a>'+
+  html+='<div class="actions"><a class="go" href="'+isl.url+'" >前往官方頁面 ↗</a>'+
         '<button class="close" id="cardClose" aria-label="關閉">✕</button></div>';
   if(idx>=0){
     var prev=PAGES[(idx+PAGES.length-1)%PAGES.length], next=PAGES[(idx+1)%PAGES.length];
@@ -826,7 +826,7 @@ function tapAt(x,y){
     var rr=Math.max(isl._screen.r*0.95, 44);
     if(d<rr && d<bestD){ best=isl; bestD=d; }
   });
-  if(best) select(best,true); else closeCard();
+  if(best){ if(best.id==="main") select(best,true); else window.location.href=best.url; } else closeCard();
 }
 
 document.getElementById("zoomIn").addEventListener("click",function(){ zoomT=Math.min(2.4,zoomT*1.2); lastTouch=performance.now(); });
