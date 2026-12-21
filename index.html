@@ -117,7 +117,7 @@
     position:absolute; left:0; top:0; pointer-events:auto; cursor:pointer;
     transform:translate(-50%,-100%); will-change:transform,opacity;
     display:flex; align-items:center; gap:7px; white-space:nowrap;
-    min-height:38px; padding:7px 14px 7px 9px; border-radius:999px;
+    min-height:48px; padding:10px 16px 10px 10px; touch-action:manipulation; -webkit-tap-highlight-color:transparent; text-decoration:none; border-radius:999px;
     border:1px solid rgba(230,207,154,.55);
     background:linear-gradient(180deg, rgba(16,38,68,.92), rgba(8,20,40,.92));
     color:var(--ivory); font-family:"Noto Serif TC",serif; font-weight:700; font-size:15px; letter-spacing:.08em;
@@ -272,6 +272,13 @@
 <!--SEO-->
 <meta name="description" content="洪門尚義山官方網站。中國洪門尚義山總會籌組中，秉持洪門「忠、孝、仁、義」精神，推動社會公益、關懷弱勢與慈善救助。組織架構、最新消息、入會須知與聯繫方式。"/>
 <meta name="robots" content="index,follow,max-image-preview:large"/>
+<link rel="prefetch" href="./organization/" />
+<link rel="prefetch" href="./join/" />
+<link rel="prefetch" href="./culture/" />
+<link rel="prefetch" href="./news/" />
+<link rel="prefetch" href="./events/" />
+<link rel="prefetch" href="./press/" />
+<link rel="prefetch" href="./contact/" />
 <link rel="canonical" href="https://ginji7579-sketch.github.io/hongmen-shang-yishan/"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="洪門尚義山官方網站"/>
@@ -707,14 +714,16 @@ function drawMain(isl, center, s, t, bob){
 /* ---------------- labels (HTML) ---------------- */
 var labelsEl=document.getElementById("labels");
 ISLANDS.forEach(function(isl){
-  var b=document.createElement("button");
+  var b=document.createElement("a");
   b.className="ilabel"+(isl.id==="main"?" main":"");
-  b.type="button";
+  b.href=isl.url;
   b.innerHTML='<span class="g"></span><span class="t"></span>';
   b.querySelector(".g").textContent=isl.glyph;
   b.querySelector(".t").textContent=isl.title;
   b.setAttribute("aria-label", isl.title+"："+isl.sub);
-  b.addEventListener("click", function(){ stopTour(); window.location.href=isl.url; });
+  /* 立刻跳頁：手指一碰就走，不等 click、不等旋轉 */
+  b.addEventListener("pointerdown", function(e){ e.preventDefault(); stopTour(); window.location.href=isl.url; });
+  b.addEventListener("click", function(e){ e.preventDefault(); stopTour(); window.location.href=isl.url; });
   labelsEl.appendChild(b);
   isl._label=b;
 });
@@ -788,12 +797,15 @@ canvas.addEventListener("wheel", function(e){
 },{passive:false});
 
 function tapAt(x,y){
-  var best=null,bestD=1e9;
+  var best=null,bestScore=1e9;
   ISLANDS.forEach(function(isl){
     if(!isl._screen) return;
     var d=Math.hypot(x-isl._screen.x, y-isl._screen.y);
-    var rr=Math.max(isl._screen.r*0.95, 44);
-    if(d<rr && d<bestD){ best=isl; bestD=d; }
+    var rr=Math.max(isl._screen.r*1.15, 56);
+    if(d>=rr) return;
+    /* 小島優先於主島，避免後面的島被主島搶點擊、跳回首頁像卡住 */
+    var score=d/rr + (isl.id==="main" ? 2 : 0);
+    if(score<bestScore){ best=isl; bestScore=score; }
   });
   if(best){ window.location.href=best.url; } else closeCard();
 }
@@ -899,7 +911,7 @@ function frame(now){
     }
   }
   /* gentle idle drift */
-  if(!reduced && !touring && pointers.size===0 && now-lastTouch>5000) yawT+=dt*0.045;
+  /* 不自動旋轉：標籤不移動，點哪座島就立刻進哪頁 */
 
   var ease=reduced?1:1-Math.pow(0.0018,dt);
   yaw+=(yawT-yaw)*ease; pitch+=(pitchT-pitch)*ease; zoom+=(zoomT-zoom)*ease;
