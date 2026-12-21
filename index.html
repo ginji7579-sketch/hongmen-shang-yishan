@@ -288,7 +288,7 @@
 </head>
 <body>
 <div id="stage">
-  <canvas id="sea" aria-label="洪門尚義山島互動地圖，可拖曳旋轉、縮放，點小島看細節"></canvas>
+  <canvas id="sea" aria-label="洪門尚義山島互動地圖，可拖曳旋轉、縮放，點小島直接前往頁面"></canvas>
   <div id="labels"></div>
 
   <div class="topbar">
@@ -324,9 +324,8 @@
     <button class="tbtn" id="zoomOut" aria-label="縮小">－</button>
   </div>
 
-  <div class="hint" id="hint">拖曳旋轉　・　雙指縮放　・　點小島看細節</div>
+  <div class="hint" id="hint">拖曳旋轉　・　雙指縮放　・　點小島直接前往頁面</div>
 
-  <aside class="card" id="card" aria-live="polite"></aside>
 
   <div class="scrim" id="scrim"></div>
   <nav class="drawer" id="drawer" aria-label="島嶼清單">
@@ -397,7 +396,7 @@ var PAGES = [
 ];
 var MAIN = { id:"main", glyph:"義", title:"洪門尚義山", sub:"主島 ・ 忠孝仁義", kind:"main", h:120,
   url:BASE,
-  desc:"群島中央的主島：山巔有亭，四面立著忠、孝、仁、義四座石碑。周圍八座小島，就是官方網站的八個頁面——拖曳海面繞島一圈，點任何一座島看細節。",
+  desc:"群島中央的主島：山巔有亭，四面立著忠、孝、仁、義四座石碑。周圍八座小島，就是官方網站的八個頁面——拖曳海面繞島一圈，點任何一座島直接前往頁面。",
   points:["<b>忠</b>　忠於國家、忠於兄弟","<b>孝</b>　孝順父母、不忘根本","<b>仁</b>　仁心待人、公益為橋","<b>義</b>　義氣相挺、言出必行"] };
 
 var RING = 368, SAT_R = 86, MAIN_R = 188;
@@ -715,7 +714,7 @@ ISLANDS.forEach(function(isl){
   b.querySelector(".g").textContent=isl.glyph;
   b.querySelector(".t").textContent=isl.title;
   b.setAttribute("aria-label", isl.title+"："+isl.sub);
-  b.addEventListener("click", function(){ stopTour(); if(isl.id==="main"){ select(isl,true); } else { window.location.href=isl.url; } });
+  b.addEventListener("click", function(){ stopTour(); window.location.href=isl.url; });
   labelsEl.appendChild(b);
   isl._label=b;
 });
@@ -734,40 +733,10 @@ function placeLabels(){
 }
 
 /* ---------------- detail card ---------------- */
-var card=document.getElementById("card");
 function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 function select(isl, focus){
   selected=isl; lastTouch=performance.now();
   document.getElementById("hint").classList.add("faded");
-  var idx=PAGES.indexOf(isl);
-  var html="";
-  html+='<p class="kicker">'+(isl.id==="main"?"主島":"尚義群島 ・ 第 "+(idx+1)+" 島")+'</p>';
-  html+="<h2>"+esc(isl.title)+"</h2>";
-  html+='<p class="sub">'+esc(isl.sub)+"</p>";
-  html+='<div class="rule"></div>';
-  html+='<p class="desc">'+esc(isl.desc)+"</p>";
-  if(isl.members){
-    html+='<div class="members">'+isl.members.map(function(m){
-      return "<span><b>"+esc(m[0])+"</b>"+esc(m[1])+"</span>";
-    }).join("")+"</div>";
-  }
-  if(isl.points){
-    html+="<ul>"+isl.points.map(function(p){ return "<li>"+p+"</li>"; }).join("")+"</ul>";
-  }
-  html+='<div class="actions"><a class="go" href="'+isl.url+'" >前往官方頁面 ↗</a>'+
-        '<button class="close" id="cardClose" aria-label="關閉">✕</button></div>';
-  if(idx>=0){
-    var prev=PAGES[(idx+PAGES.length-1)%PAGES.length], next=PAGES[(idx+1)%PAGES.length];
-    html+='<div class="navrow"><button id="cardPrev">← '+esc(prev.title)+'</button>'+
-          '<button id="cardNext">'+esc(next.title)+' →</button></div>';
-  }
-  card.innerHTML=html;
-  card.classList.add("open");
-  document.getElementById("cardClose").addEventListener("click", closeCard);
-  if(idx>=0){
-    document.getElementById("cardPrev").addEventListener("click", function(){ stopTour(); select(PAGES[(idx+PAGES.length-1)%PAGES.length], true); });
-    document.getElementById("cardNext").addEventListener("click", function(){ stopTour(); select(PAGES[(idx+1)%PAGES.length], true); });
-  }
   if(focus && isl.id!=="main"){
     var target=(90-isl.angle)*Math.PI/180;
     while(target-yawT>Math.PI) target-=Math.PI*2;
@@ -776,7 +745,7 @@ function select(isl, focus){
   }
   if(focus && isl.id==="main"){ zoomT=Math.max(zoomT,1.05); }
 }
-function closeCard(){ selected=null; card.classList.remove("open"); }
+function closeCard(){ selected=null; }
 
 /* ---------------- interaction ---------------- */
 var pointers=new Map(), dragMoved=0, lastPinch=0, downAt=null;
@@ -826,7 +795,7 @@ function tapAt(x,y){
     var rr=Math.max(isl._screen.r*0.95, 44);
     if(d<rr && d<bestD){ best=isl; bestD=d; }
   });
-  if(best){ if(best.id==="main") select(best,true); else window.location.href=best.url; } else closeCard();
+  if(best){ window.location.href=best.url; } else closeCard();
 }
 
 document.getElementById("zoomIn").addEventListener("click",function(){ zoomT=Math.min(2.4,zoomT*1.2); lastTouch=performance.now(); });
@@ -861,7 +830,7 @@ var drawerItems=document.getElementById("drawerItems");
   b.querySelector(".g").textContent=isl.glyph;
   b.querySelector("b").textContent=isl.title;
   b.querySelector("small").textContent=isl.sub;
-  b.addEventListener("click",function(){ closeDrawer(); stopTour(); select(isl,true); });
+  b.addEventListener("click",function(){ closeDrawer(); stopTour(); window.location.href=isl.url; });
   drawerItems.appendChild(b);
 });
 function openDrawer(){ drawer.classList.add("open"); scrim.classList.add("open"); }
@@ -886,8 +855,7 @@ function runSearch(){
     b.querySelector(".glyph").textContent=isl.glyph;
     b.querySelectorAll("span")[1].textContent=isl.title+" ・ "+isl.sub;
     b.addEventListener("click",function(){
-      results.classList.remove("open"); search.value=""; stopTour(); select(isl,true);
-      isl._label.classList.remove("pulse"); void isl._label.offsetWidth; isl._label.classList.add("pulse");
+      results.classList.remove("open"); search.value=""; stopTour(); window.location.href=isl.url;
     });
     results.appendChild(b);
   });
@@ -995,8 +963,6 @@ function frame(now){
 }
 requestAnimationFrame(frame);
 
-/* welcome card (desktop only; on phones let the islands show first) */
-if(window.innerWidth>760) setTimeout(function(){ if(!selected) select(MAIN,false); }, reduced?0:450);
 })();
 </script>
 </body>
