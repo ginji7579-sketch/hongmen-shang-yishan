@@ -248,7 +248,7 @@ function cultureHTML(){
 }
 function joinHTML(){
  const img=window.JOIN_FORM||'';
- return '<div class="join-page"><h1>入會須知</h1><div class="join-sub">中國洪門尚義山總會</div>'
+ return '<div class="join-page"><h1>入會須知</h1><div class="join-sub">洪門尚義山總會</div>'
  +'<div class="join-card"><h2>應備文件</h2><ul><li>身分證正反面影本一份</li><li>兩寸大頭貼兩張</li><li>填寫入會志願書（如下表）</li></ul></div>'
  +'<div class="join-card"><h2>會費</h2><div class="join-fee"><span>一般會員</span><strong>3,600 元</strong></div><div class="join-fee"><span>心腹</span><strong>10,800 元</strong></div></div>'
  +'<div class="join-card"><h2>說明</h2><ul><li>堂主或副堂主：先入青幫，後入洪門。</li></ul></div>'
@@ -360,7 +360,7 @@ function pressHTML(){
 function newsHTML(){
  const imgs=window.NEWS_IMGS||[];
  let h='<div class="news-page"><h1 class="news-title">最新消息</h1>';
- h+='<article class="news-item"><h2>洪門尚義山公告｜籌組「中國洪門尚義山總會」</h2><p class="news-date">115 年 12 月 11 日</p>';
+ h+='<article class="news-item"><h2>洪門尚義山公告｜籌組「洪門尚義山總會」</h2><p class="news-date">115 年 12 月 11 日</p>';
  imgs.forEach(([src,alt])=>{
    h+=`<figure><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${alt}" loading="lazy"></a><figcaption>${alt}（點圖放大）</figcaption></figure>`;
  });
